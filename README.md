@@ -25,7 +25,7 @@ This is a personal learning project. Station and frequency presets are for Japan
 
 Both apps share one RTL-SDR, so only one of them can receive at a time.
 
-The interface is available in English, Japanese and Simplified Chinese, and follows the Windows display language.
+The interface is available in English and Japanese. It starts in the Windows display language, and can be switched at any time from the language list at the bottom right. The choice is remembered and shared by both apps.
 
 ## Requirements
 
@@ -87,7 +87,7 @@ ADS-B signals at 1090 MHz do not pass through walls or thick glass. Place the an
 - FM broadcast and airband reception work with real signals.
 - The U/V mode has not been tested with a real signal yet.
 - The ADS-B decoder has received real aircraft. The map view has only been tested with simulated aircraft so far.
-- Not implemented yet: FM stereo, saving settings between runs, 433 MHz sensor decoding.
+- Not implemented yet: FM stereo, saving the frequency and other settings between runs, 433 MHz sensor decoding.
 
 ## Third-party components
 

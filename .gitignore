@@ -1,0 +1,28 @@
+# Third-party driver tool package (download it yourself following README.md; not committed)
+# サードパーティ製ドライバーツール一式（README.md に従って各自ダウンロードする。リポジトリには入れない）
+tools/
+
+# Recorded IQ and audio files (large, and they contain the signal environment of the receiving location)
+# 記録した IQ と音声のファイル（サイズが大きく、受信地点の電波環境も含まれる）
+recordings/
+*.iq
+*.cu8
+*.wav
+
+# .NET / Visual Studio build outputs and personal settings
+# .NET / Visual Studio のビルド成果物と個人設定
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Local configuration and secrets
+# ローカル設定とシークレット
+.env
+*.local.json
+.claude/settings.local.json
+
+# CLAUDE
+CLAUDE.md
+docs/

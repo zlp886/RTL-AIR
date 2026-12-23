@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <RtlSdrDll>$(MSBuildThisFileDirectory)..\..\tools\rtl-sdr-blog-V1.4.1\x64\rtlsdr.dll</RtlSdrDll>
+  </PropertyGroup>
+
+  <!-- rtlsdr.dll is not checked in. Once it has been downloaded into tools/ as described in README.md, it is copied to the output directory at build time.
+       rtlsdr.dll はリポジトリに含めない。README.ja.md の手順で tools/ にダウンロードしておくと、ビルド時に出力ディレクトリへコピーされる。 -->
+  <ItemGroup Condition="Exists('$(RtlSdrDll)')">
+    <Content Include="$(RtlSdrDll)" Link="rtlsdr.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="WarnMissingRtlSdrDll" BeforeTargets="Build" Condition="!Exists('$(RtlSdrDll)')">
+    <Warning Text="rtlsdr.dll was not found. Download the driver tool package into tools/ as described in Setup step 2 of README.md." />
+  </Target>
+
+</Project>

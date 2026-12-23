@@ -1,0 +1,38 @@
+<UserControl x:Class="RtlAir.Desktop.Controls.SpectrumView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             SnapsToDevicePixels="True">
+    <!-- The spectrum view uses a fixed dark-background color scheme and does not follow the system light/dark setting, so that the signal colors have the clearest contrast. -->
+    <!-- スペクトラム表示の配色は暗い背景に固定し、システムのライト／ダーク設定には従わない。信号の色のコントラストが最もはっきりするため。 -->
+    <Border CornerRadius="6" Background="#FF0B1220" ClipToBounds="True">
+        <Grid x:Name="Surface" Cursor="Cross" Background="Transparent"
+              MouseLeftButtonDown="Surface_MouseLeftButtonDown" SizeChanged="Surface_SizeChanged">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="2*" />
+                <RowDefinition Height="3*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Image x:Name="SpectrumImage" Grid.Row="0" Stretch="Fill"
+                   RenderOptions.BitmapScalingMode="Linear" />
+            <Image x:Name="WaterfallImage" Grid.Row="1" Stretch="Fill"
+                   RenderOptions.BitmapScalingMode="Linear" />
+
+            <!-- Marker line for the tuned frequency; its position is calculated in code. -->
+            <!-- 同調周波数のマーカー線。位置はコードで計算する。 -->
+            <Canvas Grid.Row="0" Grid.RowSpan="2" IsHitTestVisible="False">
+                <Rectangle x:Name="ChannelBand" Fill="#33FFFFFF" Visibility="Collapsed" />
+                <Rectangle x:Name="TunedMarker" Width="1" Fill="#99FF5A5A" Visibility="Collapsed" />
+            </Canvas>
+
+            <Grid Grid.Row="2" Background="#FF111A2C">
+                <TextBlock x:Name="StartLabel" Margin="6,2" FontSize="11" Foreground="#FF9FB0C8"
+                           HorizontalAlignment="Left" />
+                <TextBlock x:Name="CenterLabel" Margin="6,2" FontSize="11" Foreground="#FF9FB0C8"
+                           HorizontalAlignment="Center" />
+                <TextBlock x:Name="EndLabel" Margin="6,2" FontSize="11" Foreground="#FF9FB0C8"
+                           HorizontalAlignment="Right" />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

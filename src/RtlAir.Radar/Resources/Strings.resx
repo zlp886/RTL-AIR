@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="LanguageLabel" xml:space="preserve"><value>Language</value></data>
+  <data name="AppTitle" xml:space="preserve"><value>RTL-AIR Radar</value></data>
+  <data name="DeviceLabel" xml:space="preserve"><value>Device</value></data>
+  <data name="DeviceChecking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="DeviceConnected" xml:space="preserve"><value>Connected</value></data>
+  <data name="DeviceNotConnected" xml:space="preserve"><value>Not connected</value></data>
+  <data name="DeviceReceiving" xml:space="preserve"><value>Receiving</value></data>
+  <data name="DeviceDriverMissing" xml:space="preserve"><value>Driver missing</value></data>
+  <data name="DeviceModelLabel" xml:space="preserve"><value>Model</value></data>
+  <data name="DeviceTunerLabel" xml:space="preserve"><value>Tuner</value></data>
+  <data name="GainLabel" xml:space="preserve"><value>Tuner gain</value></data>
+  <data name="GainValue" xml:space="preserve"><value>{0:F1} dB</value></data>
+  <data name="StatsAircraft" xml:space="preserve"><value>Aircraft</value></data>
+  <data name="StatsPositioned" xml:space="preserve"><value>With position</value></data>
+  <data name="StatsMessages" xml:space="preserve"><value>Messages / s</value></data>
+  <data name="ListLabel" xml:space="preserve"><value>Aircraft</value></data>
+  <data name="ListEmpty" xml:space="preserve"><value>No aircraft yet. Start receiving and place the antenna near a window.</value></data>
+  <data name="None" xml:space="preserve"><value>—</value></data>
+  <data name="AltitudeValue" xml:space="preserve"><value>{0:N0} ft</value></data>
+  <data name="SpeedValue" xml:space="preserve"><value>{0:F0} kt</value></data>
+  <data name="DistanceValue" xml:space="preserve"><value>{0:F0} km</value></data>
+  <data name="Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Ready. Press Start to receive.</value></data>
+  <data name="StatusDemo" xml:space="preserve"><value>Demo mode: simulated aircraft, not real data</value></data>
+  <data name="StatusReceiving" xml:space="preserve"><value>Receiving ADS-B on 1090 MHz</value></data>
+  <data name="ErrorDeviceNotFound" xml:space="preserve"><value>RTL-SDR not found. Check the connection and the WinUSB driver.</value></data>
+  <data name="ErrorOpenFailed" xml:space="preserve"><value>Cannot open the RTL-SDR. Another app may be using it.</value></data>
+  <data name="ErrorDriverMissing" xml:space="preserve"><value>rtlsdr.dll is missing. See README.md.</value></data>
+  <data name="ErrorDeviceLost" xml:space="preserve"><value>The RTL-SDR stopped responding. Was it unplugged?</value></data>
+  <data name="ErrorOperationFailed" xml:space="preserve"><value>Device error: {0}</value></data>
+  <data name="ErrorMap" xml:space="preserve"><value>Cannot load the map: {0}</value></data>
+</root>

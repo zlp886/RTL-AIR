@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>RTL-AIR レーダー</value></data>
+  <data name="DeviceLabel" xml:space="preserve"><value>デバイス</value></data>
+  <data name="DeviceChecking" xml:space="preserve"><value>確認中…</value></data>
+  <data name="DeviceConnected" xml:space="preserve"><value>接続済み</value></data>
+  <data name="DeviceNotConnected" xml:space="preserve"><value>未接続</value></data>
+  <data name="DeviceReceiving" xml:space="preserve"><value>受信中</value></data>
+  <data name="DeviceDriverMissing" xml:space="preserve"><value>ドライバーなし</value></data>
+  <data name="DeviceModelLabel" xml:space="preserve"><value>モデル</value></data>
+  <data name="DeviceTunerLabel" xml:space="preserve"><value>チューナー</value></data>
+  <data name="GainLabel" xml:space="preserve"><value>チューナーゲイン</value></data>
+  <data name="StatsAircraft" xml:space="preserve"><value>航空機</value></data>
+  <data name="StatsPositioned" xml:space="preserve"><value>位置あり</value></data>
+  <data name="StatsMessages" xml:space="preserve"><value>メッセージ / 秒</value></data>
+  <data name="ListLabel" xml:space="preserve"><value>航空機リスト</value></data>
+  <data name="ListEmpty" xml:space="preserve"><value>まだ航空機を受信していません。受信を開始し、アンテナを窓際に置いてください。</value></data>
+  <data name="Start" xml:space="preserve"><value>受信開始</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>準備完了。「受信開始」を押してください。</value></data>
+  <data name="StatusDemo" xml:space="preserve"><value>デモモード：模擬の航空機です。実データではありません</value></data>
+  <data name="StatusReceiving" xml:space="preserve"><value>1090 MHz の ADS-B を受信中</value></data>
+  <data name="ErrorDeviceNotFound" xml:space="preserve"><value>RTL-SDR が見つかりません。接続と WinUSB ドライバーを確認してください。</value></data>
+  <data name="ErrorOpenFailed" xml:space="preserve"><value>RTL-SDR を開けません。他のアプリが使用中の可能性があります。</value></data>
+  <data name="ErrorDriverMissing" xml:space="preserve"><value>rtlsdr.dll がありません。README.ja.md を参照してください。</value></data>
+  <data name="ErrorDeviceLost" xml:space="preserve"><value>RTL-SDR が応答しなくなりました。取り外されていませんか？</value></data>
+  <data name="ErrorOperationFailed" xml:space="preserve"><value>デバイスエラー：{0}</value></data>
+  <data name="ErrorMap" xml:space="preserve"><value>地図を読み込めません：{0}</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>言語</value></data>
+</root>

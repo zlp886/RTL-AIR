@@ -1,0 +1,250 @@
+<Window x:Class="RtlAir.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:RtlAir.Desktop.Localization"
+        xmlns:controls="clr-namespace:RtlAir.Desktop.Controls"
+        Title="{loc:Loc AppTitle}"
+        Width="900" Height="680" MinWidth="860" MinHeight="660"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <!-- Radio buttons for switching modes; their look is borrowed from the theme's toggle button. -->
+        <!-- モード切り替え用のラジオボタン。外観はテーマのトグルボタンを流用する。 -->
+        <Style x:Key="ModeButton" TargetType="RadioButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="*" MinWidth="360" />
+            <ColumnDefinition Width="250" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: mode switching and device status -->
+        <!-- 左：モード切り替えとデバイスの状態 -->
+        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc ModeLabel}" Margin="0,0,0,8" />
+                <RadioButton GroupName="Mode" Style="{StaticResource ModeButton}"
+                             Content="{loc:Loc ModeFm}" IsChecked="{Binding IsFmMode}" />
+                <RadioButton GroupName="Mode" Style="{StaticResource ModeButton}"
+                             Content="{loc:Loc ModeUv}" IsChecked="{Binding IsUvMode}" />
+                <RadioButton GroupName="Mode" Style="{StaticResource ModeButton}" Margin="0"
+                             Content="{loc:Loc ModeAir}" IsChecked="{Binding IsAirMode}" />
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc DeviceLabel}" />
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,14">
+                    <Ellipse Width="10" Height="10" VerticalAlignment="Center" Margin="0,1,8,0">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{DynamicResource ControlStrongFillColorDefaultBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DeviceState}" Value="Connected">
+                                        <Setter Property="Fill" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding DeviceState}" Value="Receiving">
+                                        <Setter Property="Fill" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding DeviceState}" Value="DriverMissing">
+                                        <Setter Property="Fill" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock FontSize="15" FontWeight="SemiBold" Text="{Binding DeviceStateText}" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc DeviceModelLabel}" />
+                <TextBlock Margin="0,2,0,10" TextWrapping="Wrap" Text="{Binding DeviceModel}" />
+                <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc DeviceTunerLabel}" />
+                <TextBlock Margin="0,2,0,0" TextWrapping="Wrap" Text="{Binding DeviceTuner}" />
+            </StackPanel>
+        </Border>
+        <!-- Gain and volume -->
+        <!-- ゲインと音量 -->
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <Grid>
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc GainLabel}" />
+                    <TextBlock Style="{StaticResource Value}" Text="{Binding GainText}" />
+                </Grid>
+                <Slider Margin="0,4,0,12" Minimum="0" Maximum="{Binding MaxGainDb}"
+                        SmallChange="1" LargeChange="5" Value="{Binding GainDb}" />
+                <Grid>
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc VolumeLabel}" />
+                    <TextBlock Style="{StaticResource Value}" Text="{Binding VolumeText}" />
+                </Grid>
+                <Slider Margin="0,4,0,0" Minimum="0" Maximum="100"
+                        SmallChange="1" LargeChange="10" Value="{Binding VolumePercent}" />
+                <CheckBox Margin="0,8,0,0" Content="{loc:Loc SquelchLabel}" ToolTip="{loc:Loc SquelchTip}"
+                          IsChecked="{Binding SquelchEnabled}"
+                          Visibility="{Binding HasSquelch, Converter={StaticResource BoolToVisibility}}" />
+            </StackPanel>
+        </Border>
+        </StackPanel>
+
+        <!-- Right: station list -->
+        <!-- 右：放送局リスト -->
+        <DockPanel Grid.Column="2" Margin="12,0,0,0">
+            <!-- Language. The choice is saved and shared by both apps. -->
+            <!-- 言語。選択は保存され、2 つのアプリで共有される。 -->
+            <Grid DockPanel.Dock="Bottom">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="4,0,12,0"
+                           Text="{loc:Loc LanguageLabel}" />
+                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding Languages}" DisplayMemberPath="NativeName"
+                          SelectedItem="{Binding SelectedLanguage}" />
+            </Grid>
+        <Border Style="{StaticResource Card}" Padding="12,16,12,8">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="4,0,0,0"
+                           Text="{loc:Loc StationsLabel}" />
+                <ComboBox DockPanel.Dock="Top" Margin="0,8,0,8" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding Groups}" DisplayMemberPath="Name"
+                          SelectedItem="{Binding SelectedGroup}" />
+                <ListBox ItemsSource="{Binding SelectedGroup.Stations}"
+                         SelectedItem="{Binding SelectedStation}"
+                         BorderThickness="0" Background="Transparent"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock MinWidth="44" Margin="0,0,10,0" FontWeight="SemiBold" Text="{Binding FrequencyText}" />
+                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+        </DockPanel>
+
+        <!-- Center: tuning -->
+        <!-- 中央：同調 -->
+        <Grid Grid.Column="1">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Frequency -->
+        <!-- 周波数 -->
+        <Border Grid.Row="0" Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc FrequencyLabel}" />
+                <Grid Margin="0,8,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Width="44" Height="44" FontSize="20" Content="−"
+                            VerticalAlignment="Center"
+                            Command="{Binding StepDownCommand}" ToolTip="{loc:Loc StepDownTip}" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBox x:Name="FrequencyBox" MinWidth="150" FontSize="40" FontWeight="SemiBold"
+                                 TextAlignment="Right" VerticalAlignment="Center"
+                                 BorderThickness="0" Background="Transparent"
+                                 Text="{Binding FrequencyText, UpdateSourceTrigger=LostFocus}"
+                                 KeyDown="FrequencyBox_KeyDown"
+                                 PreviewMouseWheel="FrequencyBox_PreviewMouseWheel" />
+                        <TextBlock Text="{loc:Loc FrequencyUnit}" FontSize="18" Margin="6,0,0,10"
+                                   VerticalAlignment="Bottom"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Width="44" Height="44" FontSize="20" Content="+"
+                            VerticalAlignment="Center"
+                            Command="{Binding StepUpCommand}" ToolTip="{loc:Loc StepUpTip}" />
+                </Grid>
+                <Slider Minimum="{Binding MinFrequencyMhz}"
+                        Maximum="{Binding MaxFrequencyMhz}"
+                        SmallChange="{Binding FrequencyStepMhz}" LargeChange="1"
+                        Value="{Binding FrequencyMhz}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Signal strength -->
+        <!-- 信号強度 -->
+        <Border Grid.Row="1" Style="{StaticResource Card}">
+            <StackPanel>
+                <Grid>
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc SignalLabel}" />
+                    <TextBlock Style="{StaticResource Value}" Text="{Binding SignalText}" />
+                </Grid>
+                <!-- No ProgressBar: the Fluent theme's progress bar reruns its animation on every update, which costs a lot of CPU. -->
+                <!-- ProgressBar は使わない。Fluent テーマのプログレスバーは更新のたびにアニメーションをやり直すので、CPU を大きく消費する。 -->
+                <Grid Margin="0,10,0,2" Height="6">
+                    <Border CornerRadius="3" Background="{DynamicResource ControlStrongFillColorDefaultBrush}" Opacity="0.35" />
+                    <Border CornerRadius="3" Background="{DynamicResource AccentFillColorDefaultBrush}"
+                            RenderTransformOrigin="0,0.5">
+                        <Border.RenderTransform>
+                            <ScaleTransform ScaleX="{Binding SignalFraction, Mode=OneWay}" />
+                        </Border.RenderTransform>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Spectrum and waterfall: fills the remaining height in the middle; click to tune -->
+        <!-- スペクトラムとウォーターフォール：中央の残りの高さを占める。クリックで同調できる -->
+        <controls:SpectrumView x:Name="Spectrum" Grid.Row="3" Margin="0,0,0,12" MinHeight="120"
+                               StartMhz="{Binding SpectrumStartMhz}"
+                               SpanMhz="{Binding SpectrumSpanMhz}"
+                               TunedMhz="{Binding FrequencyMhz}"
+                               ChannelWidthMhz="{Binding ChannelWidthMhz}" />
+
+        <Button Grid.Row="4" Height="44" FontSize="15" HorizontalAlignment="Stretch"
+                Style="{DynamicResource AccentButtonStyle}"
+                Content="{Binding ToggleText}" Command="{Binding ToggleCommand}" />
+
+        <TextBlock Grid.Row="5" Margin="2,12,2,0" FontSize="12" TextWrapping="Wrap"
+                   Text="{Binding StatusText}">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasProblem}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+        </Grid>
+    </Grid>
+</Window>

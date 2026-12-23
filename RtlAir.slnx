@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RtlAir.Adsb/RtlAir.Adsb.csproj" />
+    <Project Path="src/RtlAir.Desktop/RtlAir.Desktop.csproj" />
+    <Project Path="src/RtlAir.Device/RtlAir.Device.csproj" />
+    <Project Path="src/RtlAir.Dsp/RtlAir.Dsp.csproj" />
+    <Project Path="src/RtlAir.Radar/RtlAir.Radar.csproj" />
+    <Project Path="src/RtlAir.Recorder/RtlAir.Recorder.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RtlAir.Adsb.Tests/RtlAir.Adsb.Tests.csproj" />
+    <Project Path="tests/RtlAir.Dsp.Tests/RtlAir.Dsp.Tests.csproj" />
+  </Folder>
+</Solution>

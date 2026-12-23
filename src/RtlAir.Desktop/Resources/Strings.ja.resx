@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="FrequencyLabel" xml:space="preserve"><value>周波数</value></data>
+  <data name="StepDownTip" xml:space="preserve"><value>1 ステップ下げる</value></data>
+  <data name="StepUpTip" xml:space="preserve"><value>1 ステップ上げる</value></data>
+  <data name="GainLabel" xml:space="preserve"><value>チューナーゲイン</value></data>
+  <data name="VolumeLabel" xml:space="preserve"><value>音量</value></data>
+  <data name="SignalLabel" xml:space="preserve"><value>信号強度</value></data>
+  <data name="DeviceLabel" xml:space="preserve"><value>デバイス</value></data>
+  <data name="DeviceChecking" xml:space="preserve"><value>確認中…</value></data>
+  <data name="DeviceConnected" xml:space="preserve"><value>接続済み</value></data>
+  <data name="DeviceNotConnected" xml:space="preserve"><value>未接続</value></data>
+  <data name="DeviceReceiving" xml:space="preserve"><value>受信中</value></data>
+  <data name="DeviceDriverMissing" xml:space="preserve"><value>ドライバーなし</value></data>
+  <data name="DeviceModelLabel" xml:space="preserve"><value>モデル</value></data>
+  <data name="DeviceTunerLabel" xml:space="preserve"><value>チューナー</value></data>
+  <data name="StationsLabel" xml:space="preserve"><value>プリセット</value></data>
+  <data name="RegionKanto" xml:space="preserve"><value>関東（東京）</value></data>
+  <data name="RegionKansai" xml:space="preserve"><value>関西（大阪）</value></data>
+  <data name="RegionChukyo" xml:space="preserve"><value>中京（名古屋）</value></data>
+  <data name="Start" xml:space="preserve"><value>受信開始</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>準備完了。「受信開始」を押してください。</value></data>
+  <data name="StatusPlaying" xml:space="preserve"><value>{0} MHz（{1}）を受信中</value></data>
+  <data name="StatusOverload" xml:space="preserve"><value>信号が過大です。チューナーゲインを下げてください。</value></data>
+  <data name="ErrorDeviceNotFound" xml:space="preserve"><value>RTL-SDR が見つかりません。接続と WinUSB ドライバーを確認してください。</value></data>
+  <data name="ErrorOpenFailed" xml:space="preserve"><value>RTL-SDR を開けません。他のアプリが使用中の可能性があります。</value></data>
+  <data name="ErrorDriverMissing" xml:space="preserve"><value>rtlsdr.dll がありません。README.ja.md を参照してください。</value></data>
+  <data name="ErrorDeviceLost" xml:space="preserve"><value>RTL-SDR が応答しなくなりました。取り外されていませんか？</value></data>
+  <data name="ErrorOperationFailed" xml:space="preserve"><value>デバイスエラー：{0}</value></data>
+  <data name="ErrorAudio" xml:space="preserve"><value>オーディオ出力を開けません：{0}</value></data>
+  <data name="StatusWaiting" xml:space="preserve"><value>{0} MHz（{1}）で待機中、信号を待っています</value></data>
+  <data name="ModeLabel" xml:space="preserve"><value>モード</value></data>
+  <data name="ModeFm" xml:space="preserve"><value>FM 放送</value></data>
+  <data name="ModeUv" xml:space="preserve"><value>U/V</value></data>
+  <data name="ModeAir" xml:space="preserve"><value>航空無線</value></data>
+  <data name="SquelchLabel" xml:space="preserve"><value>スケルチ</value></data>
+  <data name="SquelchTip" xml:space="preserve"><value>送信がないときは雑音をミュートします</value></data>
+  <data name="RegionHaneda" xml:space="preserve"><value>羽田（RJTT）</value></data>
+  <data name="RegionNarita" xml:space="preserve"><value>成田（RJAA）</value></data>
+  <data name="RegionAirCommon" xml:space="preserve"><value>共通</value></data>
+  <data name="RegionAmateur" xml:space="preserve"><value>アマチュア無線</value></data>
+  <data name="RegionTokusho" xml:space="preserve"><value>特定小電力（422MHz）</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>言語</value></data>
+</root>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="FrequencyLabel" xml:space="preserve"><value>频率</value></data>
+  <data name="StepDownTip" xml:space="preserve"><value>调低一档</value></data>
+  <data name="StepUpTip" xml:space="preserve"><value>调高一档</value></data>
+  <data name="GainLabel" xml:space="preserve"><value>调谐器增益</value></data>
+  <data name="VolumeLabel" xml:space="preserve"><value>音量</value></data>
+  <data name="SignalLabel" xml:space="preserve"><value>信号强度</value></data>
+  <data name="DeviceLabel" xml:space="preserve"><value>设备</value></data>
+  <data name="DeviceChecking" xml:space="preserve"><value>检查中…</value></data>
+  <data name="DeviceConnected" xml:space="preserve"><value>已连接</value></data>
+  <data name="DeviceNotConnected" xml:space="preserve"><value>未连接</value></data>
+  <data name="DeviceReceiving" xml:space="preserve"><value>接收中</value></data>
+  <data name="DeviceDriverMissing" xml:space="preserve"><value>缺少驱动</value></data>
+  <data name="DeviceModelLabel" xml:space="preserve"><value>型号</value></data>
+  <data name="DeviceTunerLabel" xml:space="preserve"><value>调谐器</value></data>
+  <data name="StationsLabel" xml:space="preserve"><value>预设列表</value></data>
+  <data name="RegionKanto" xml:space="preserve"><value>关东（东京）</value></data>
+  <data name="RegionKansai" xml:space="preserve"><value>关西（大阪）</value></data>
+  <data name="RegionChukyo" xml:space="preserve"><value>中京（名古屋）</value></data>
+  <data name="Start" xml:space="preserve"><value>开始接收</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>就绪。点“开始接收”收听。</value></data>
+  <data name="StatusPlaying" xml:space="preserve"><value>正在接收 {0} MHz（{1}）</value></data>
+  <data name="StatusOverload" xml:space="preserve"><value>信号过载，请调低调谐器增益。</value></data>
+  <data name="ErrorDeviceNotFound" xml:space="preserve"><value>没有找到 RTL-SDR。请确认已插上并装好 WinUSB 驱动。</value></data>
+  <data name="ErrorOpenFailed" xml:space="preserve"><value>无法打开 RTL-SDR，可能正被其他程序占用。</value></data>
+  <data name="ErrorDriverMissing" xml:space="preserve"><value>缺少 rtlsdr.dll，请参考 README.md。</value></data>
+  <data name="ErrorDeviceLost" xml:space="preserve"><value>RTL-SDR 停止响应，是否被拔掉了？</value></data>
+  <data name="ErrorOperationFailed" xml:space="preserve"><value>设备错误：{0}</value></data>
+  <data name="ErrorAudio" xml:space="preserve"><value>无法打开音频输出：{0}</value></data>
+  <data name="StatusWaiting" xml:space="preserve"><value>正在守听 {0} MHz（{1}），等待信号</value></data>
+  <data name="ModeLabel" xml:space="preserve"><value>模式</value></data>
+  <data name="ModeFm" xml:space="preserve"><value>FM 广播</value></data>
+  <data name="ModeUv" xml:space="preserve"><value>U/V</value></data>
+  <data name="ModeAir" xml:space="preserve"><value>航空无线</value></data>
+  <data name="SquelchLabel" xml:space="preserve"><value>静噪</value></data>
+  <data name="SquelchTip" xml:space="preserve"><value>没有人发射时静音，不播放噪声</value></data>
+  <data name="RegionHaneda" xml:space="preserve"><value>羽田（RJTT）</value></data>
+  <data name="RegionNarita" xml:space="preserve"><value>成田（RJAA）</value></data>
+  <data name="RegionAirCommon" xml:space="preserve"><value>通用</value></data>
+  <data name="RegionAmateur" xml:space="preserve"><value>业余无线电</value></data>
+  <data name="RegionTokusho" xml:space="preserve"><value>特定小功率（422MHz）</value></data>
+  <data name="LanguageLabel" xml:space="preserve"><value>语言</value></data>
+</root>

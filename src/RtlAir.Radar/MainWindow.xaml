@@ -1,0 +1,184 @@
+<Window x:Class="RtlAir.Radar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:RtlAir.Radar.Localization"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="{loc:Loc AppTitle}"
+        Width="1180" Height="720" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="Stat" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="270" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: device, gain, statistics, start button -->
+        <!-- 左：デバイス、ゲイン、統計、開始ボタン -->
+        <DockPanel Grid.Column="0" Margin="0,0,12,0" LastChildFill="False">
+            <TextBlock DockPanel.Dock="Bottom" Margin="2,12,2,0" FontSize="12" TextWrapping="Wrap"
+                       Text="{Binding StatusText}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasProblem}" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <Button DockPanel.Dock="Bottom" Height="44" FontSize="15" HorizontalAlignment="Stretch"
+                    Style="{DynamicResource AccentButtonStyle}"
+                    Content="{Binding ToggleText}" Command="{Binding ToggleCommand}" />
+
+            <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc DeviceLabel}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,14">
+                        <Ellipse Width="10" Height="10" VerticalAlignment="Center" Margin="0,1,8,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="{DynamicResource ControlStrongFillColorDefaultBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding DeviceState}" Value="Connected">
+                                            <Setter Property="Fill" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding DeviceState}" Value="Receiving">
+                                            <Setter Property="Fill" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding DeviceState}" Value="DriverMissing">
+                                            <Setter Property="Fill" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <TextBlock FontSize="15" FontWeight="SemiBold" Text="{Binding DeviceStateText}" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc DeviceModelLabel}" />
+                    <TextBlock Margin="0,2,0,10" TextWrapping="Wrap" Text="{Binding DeviceModel}" />
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc DeviceTunerLabel}" />
+                    <TextBlock Margin="0,2,0,0" TextWrapping="Wrap" Text="{Binding DeviceTuner}" />
+                </StackPanel>
+            </Border>
+
+            <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+                <StackPanel>
+                    <Grid>
+                        <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc GainLabel}" />
+                        <TextBlock Style="{StaticResource Value}" Text="{Binding GainText}" />
+                    </Grid>
+                    <Slider Margin="0,4,0,0" Minimum="0" Maximum="{Binding MaxGainDb}"
+                            SmallChange="1" LargeChange="5" Value="{Binding GainDb}" />
+                </StackPanel>
+            </Border>
+
+            <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc StatsAircraft}" />
+                    <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,10" Text="{Binding AircraftCountText}" />
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc StatsPositioned}" />
+                    <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,10" Text="{Binding PositionedCountText}" />
+                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc StatsMessages}" />
+                    <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,0" Text="{Binding MessageRateText}" />
+                </StackPanel>
+            </Border>
+        </DockPanel>
+
+        <!-- Middle: map -->
+        <!-- 中央：地図 -->
+        <Border Grid.Column="1" CornerRadius="8" BorderThickness="1"
+                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+            <wv2:WebView2 x:Name="Map" Margin="1" />
+        </Border>
+
+        <!-- Right: aircraft list -->
+        <!-- 右：航空機のリスト -->
+        <DockPanel Grid.Column="2" Margin="12,0,0,0">
+            <!-- Language. The choice is saved and shared by both apps. -->
+            <!-- 言語。選択は保存され、2 つのアプリで共有される。 -->
+            <Grid DockPanel.Dock="Bottom">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="4,0,12,0"
+                           Text="{loc:Loc LanguageLabel}" />
+                <ComboBox Grid.Column="1" HorizontalAlignment="Stretch"
+                          ItemsSource="{Binding Languages}" DisplayMemberPath="NativeName"
+                          SelectedItem="{Binding SelectedLanguage}" />
+            </Grid>
+        <Border Style="{StaticResource Card}" Padding="12,16,12,8">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="4,0,0,8"
+                           Text="{loc:Loc ListLabel}" />
+                <Grid>
+                    <ListBox ItemsSource="{Binding Aircraft}" SelectedItem="{Binding SelectedAircraft}"
+                             BorderThickness="0" Background="Transparent"
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" Text="{Binding Title}" />
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock FontSize="11" Text="{Binding Icao}"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock FontSize="11" Margin="10,0,0,0" Text="{Binding DistanceText}"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                       Visibility="{Binding HasPosition, Converter={StaticResource BoolToVisibility}}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                        <TextBlock HorizontalAlignment="Right" Text="{Binding AltitudeText}" />
+                                        <TextBlock FontSize="11" HorizontalAlignment="Right" Text="{Binding SpeedText}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Margin="4,8" TextWrapping="Wrap" VerticalAlignment="Top"
+                               Text="{loc:Loc ListEmpty}"
+                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                               Visibility="{Binding IsListEmpty, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </DockPanel>
+        </Border>
+        </DockPanel>
+    </Grid>
+</Window>
