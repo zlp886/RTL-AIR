@@ -34,9 +34,26 @@ The interface is available in English and Japanese. It starts in the Windows dis
 ## Requirements
 
 - Windows 11 (x64)
-- RTL-SDR Blog V4 with an antenna
+- RTL-SDR Blog V4 with an antenna (see [Antenna](#antenna))
 - [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
 - WebView2 Runtime (included with Windows 11), for the map in RTL-AIR Radar
+
+## Antenna
+
+Any antenna that covers the band you want to receive will work. The apps have no antenna-specific settings.
+
+Development and testing were done with a [Diamond SRH805S](https://www.diamond-ant.co.jp/), a passive whip about 4.5 cm long, designed for 144 / 430 / 1200 MHz. It needs no power, so the bias tee is left off; the apps never turn it on.
+
+How that small antenna did in each band, indoors in Tokyo:
+
+| Band | Result |
+|---|---|
+| FM broadcast (around 80 MHz) | Far too short for this band, but strong local stations still came in about 25 dB above the noise floor. |
+| Airband (118–137 MHz) | Tower and ATIS of a nearby airport were clearly readable with the antenna by a window. |
+| U/V (144 / 430 MHz) | This is the band it is designed for. Not yet tested with a real signal. |
+| ADS-B (1090 MHz) | Close to its 1200 MHz design band. Behind thick glass only a few aircraft were received, and at times none. |
+
+Placement matters more than the antenna itself. Airband and ADS-B signals are line-of-sight, so put the antenna by a window or outdoors with a view of the sky. For better FM broadcast reception, a longer antenna such as the telescopic dipole sold with the RTL-SDR Blog V4 kit is a better match.
 
 ## Setup
 
@@ -71,8 +88,6 @@ dotnet run --project src/RtlAir.Radar -c Release
 ```
 
 Run the tests with `dotnet test`.
-
-ADS-B signals at 1090 MHz do not pass through walls or thick glass. Place the antenna by a window with a view of the sky.
 
 ## Using it outside Japan
 
