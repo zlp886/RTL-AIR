@@ -4,7 +4,7 @@ English | [日本語](README.ja.md)
 
 Two Windows 11 desktop apps for the RTL-SDR Blog V4, written in C# and WPF. The device driver is the stock `librtlsdr`; the demodulation and decoding are written from scratch.
 
-This is a personal learning project. Station and frequency presets are for Japan.
+This is a personal learning project. The presets and a few defaults are for Japan; see [Using it outside Japan](#using-it-outside-japan) to adapt them.
 
 ## Apps
 
@@ -69,6 +69,61 @@ dotnet run --project src/RtlAir.Radar -c Release
 Run the tests with `dotnet test`.
 
 ADS-B signals at 1090 MHz do not pass through walls or thick glass. Place the antenna by a window with a view of the sky.
+
+## Using it outside Japan
+
+The presets and a few defaults are set for the Tokyo area. There is no settings screen for them yet, so they are changed in the source code. After a change, run the app again with the commands above.
+
+### Presets
+
+The preset lists are in [`src/RtlAir.Desktop/Radio/Stations.cs`](src/RtlAir.Desktop/Radio/Stations.cs).
+
+To add an entry, add one line to a group. The position of the line is its position in the list.
+
+```csharp
+Fm(98.5, "Station name"),      // FM broadcast, shown with 1 decimal
+Air(118.700, "Tower"),         // Airband, shown with 3 decimals
+Uv(446.0062, "PMR446 ch 1"),   // U/V, shown with 4 decimals
+```
+
+To add a group, for example for your own city:
+
+1. Add the group to the list for that mode in `Stations.cs`:
+
+   ```csharp
+   new("RegionMyCity",
+   [
+       Fm(98.5, "Station name"),
+       Fm(101.1, "Another station"),
+   ]),
+   ```
+
+2. Add the group's name, under the same key, to both resource files in `src/RtlAir.Desktop/Resources/`:
+
+   ```xml
+   <!-- Strings.resx -->
+   <data name="RegionMyCity" xml:space="preserve"><value>My city</value></data>
+   <!-- Strings.ja.resx -->
+   <data name="RegionMyCity" xml:space="preserve"><value>My city</value></data>
+   ```
+
+   If the key is missing, the group is shown as `[RegionMyCity]`.
+
+You can also tune to any frequency by typing it, without a preset.
+
+### Other things that depend on the region
+
+| What | Default | Where to change it |
+|---|---|---|
+| ADS-B reference point | Tokyo Station | `ReferenceLocation` in `src/RtlAir.Radar/ViewModels/MainViewModel.cs` |
+| Map start position | Tokyo Bay | `setView(...)` in `src/RtlAir.Radar/Assets/map/index.html` |
+| FM de-emphasis | 50 µs | `deemphasisSeconds` in `src/RtlAir.Dsp/FmDemodulator.cs` |
+| Frequency ranges, steps and start frequencies | See the file | `src/RtlAir.Desktop/Radio/RadioMode.cs` |
+
+- **ADS-B reference point**: this one must be changed. Aircraft positions are decoded relative to it, and it has to be within about 300 km of the aircraft you receive. Any point near you is enough, such as your city centre; it does not have to be your exact location. The distance column in the aircraft list is measured from this point.
+- **FM de-emphasis**: 50 µs is right for Japan and Europe. The United States and South Korea use 75 µs. With the wrong value the sound is slightly too bright or too dull.
+- **FM range**: 76–108 MHz already covers the 87.5–108 MHz band used in most countries.
+- **Airband step**: the buttons step by 25 kHz. Typed frequencies snap to 5 kHz, which is close enough to receive 8.33 kHz channels.
 
 ## Project layout
 

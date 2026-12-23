@@ -4,7 +4,7 @@
 
 RTL-SDR Blog V4 用の Windows 11 デスクトップアプリ 2 本です。C# と WPF で書いています。デバイスドライバーは既存の `librtlsdr` を使い、復調とデコードは自作です。
 
-個人の学習用プロジェクトです。放送局や周波数のプリセットは日本向けです。
+個人の学習用プロジェクトです。プリセットといくつかの既定値は日本向けです。ほかの国で使う場合は[日本以外で使う場合](#日本以外で使う場合)を参照してください。
 
 ## アプリ
 
@@ -69,6 +69,61 @@ dotnet run --project src/RtlAir.Radar -c Release
 テストは `dotnet test` で実行できます。
 
 1090 MHz の ADS-B 信号は壁や厚いガラスを通りません。アンテナは空が見える窓際に置いてください。
+
+## 日本以外で使う場合
+
+プリセットといくつかの既定値は東京周辺に合わせてあります。設定画面はまだないので、ソースコードを直接変更します。変更後は、上のコマンドでアプリを起動し直してください。
+
+### プリセット
+
+プリセットのリストは [`src/RtlAir.Desktop/Radio/Stations.cs`](src/RtlAir.Desktop/Radio/Stations.cs) にあります。
+
+項目を追加するには、グループの中に 1 行足します。行の位置がそのままリスト内の順番になります。
+
+```csharp
+Fm(98.5, "Station name"),      // FM 放送、小数 1 桁で表示
+Air(118.700, "Tower"),         // 航空無線、小数 3 桁で表示
+Uv(446.0062, "PMR446 ch 1"),   // U/V、小数 4 桁で表示
+```
+
+グループを追加する場合（自分の街など）：
+
+1. `Stations.cs` の該当モードのリストにグループを追加します。
+
+   ```csharp
+   new("RegionMyCity",
+   [
+       Fm(98.5, "Station name"),
+       Fm(101.1, "Another station"),
+   ]),
+   ```
+
+2. `src/RtlAir.Desktop/Resources/` の 2 つのリソースファイルに、同じキーでグループ名を追加します。
+
+   ```xml
+   <!-- Strings.resx -->
+   <data name="RegionMyCity" xml:space="preserve"><value>My city</value></data>
+   <!-- Strings.ja.resx -->
+   <data name="RegionMyCity" xml:space="preserve"><value>My city</value></data>
+   ```
+
+   キーがないと、グループ名は `[RegionMyCity]` と表示されます。
+
+プリセットがなくても、周波数を直接入力すれば受信できます。
+
+### そのほか地域によって変わるもの
+
+| 項目 | 既定値 | 変更する場所 |
+|---|---|---|
+| ADS-B の基準点 | 東京駅 | `src/RtlAir.Radar/ViewModels/MainViewModel.cs` の `ReferenceLocation` |
+| 地図の初期位置 | 東京湾 | `src/RtlAir.Radar/Assets/map/index.html` の `setView(...)` |
+| FM のディエンファシス | 50 µs | `src/RtlAir.Dsp/FmDemodulator.cs` の `deemphasisSeconds` |
+| 周波数の範囲、ステップ、初期周波数 | ファイルを参照 | `src/RtlAir.Desktop/Radio/RadioMode.cs` |
+
+- **ADS-B の基準点**：これは必ず変更してください。航空機の位置はこの点を基準にデコードするため、受信する航空機から約 300 km 以内にある必要があります。市の中心など、近くの地点であれば十分で、正確な現在地である必要はありません。航空機リストの距離は、この点からの距離です。
+- **FM のディエンファシス**：日本と欧州は 50 µs です。米国と韓国は 75 µs です。値が合っていないと、音が少し明るすぎたり、こもったりします。
+- **FM の範囲**：76–108 MHz なので、多くの国で使われている 87.5–108 MHz はそのまま受信できます。
+- **航空無線のステップ**：ボタンは 25 kHz ずつ動きます。直接入力した周波数は 5 kHz 単位に丸められ、8.33 kHz チャンネルも受信できる程度に合います。
 
 ## 構成
 
