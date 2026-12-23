@@ -150,3 +150,9 @@ Uv(446.0062, "PMR446 ch 1"),   // U/V、小数 4 桁で表示
 - [NAudio](https://github.com/naudio/NAudio)：音声出力。
 - [Leaflet](https://leafletjs.com) 1.9.4：地図表示。`src/RtlAir.Radar/Assets/map/vendor/` に同梱しています。
 - 地図データ © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors。
+
+## ライセンス
+
+[MIT](LICENSE)。このソフトウェアは自由に使用、改変、再配布できます。現状のまま提供され、いかなる保証もありません。
+
+同梱している Leaflet のファイルは、それ自身のライセンスに従います。`src/RtlAir.Radar/Assets/map/vendor/LICENSE` を参照してください。

@@ -150,3 +150,9 @@ You can also tune to any frequency by typing it, without a preset.
 - [NAudio](https://github.com/naudio/NAudio): audio output.
 - [Leaflet](https://leafletjs.com) 1.9.4: map display, bundled in `src/RtlAir.Radar/Assets/map/vendor/`.
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+
+## License
+
+[MIT](LICENSE). You are free to use, modify and redistribute this software. It is provided as is, without warranty of any kind.
+
+The bundled Leaflet files are under their own license; see `src/RtlAir.Radar/Assets/map/vendor/LICENSE`.
