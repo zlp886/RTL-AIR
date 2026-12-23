@@ -10,6 +10,8 @@ This is a personal learning project. The presets and a few defaults are for Japa
 
 ### RTL-AIR (receiver)
 
+![RTL-AIR receiver](screenshots/receiver.png)
+
 - **FM broadcast**: 76–108 MHz, mono.
 - **Airband**: 118–137 MHz, AM.
 - **U/V**: 136–470 MHz, narrowband FM.
@@ -18,6 +20,8 @@ This is a personal learning project. The presets and a few defaults are for Japa
 - **Presets**: one click to tune to an FM station or an airport frequency.
 
 ### RTL-AIR Radar (ADS-B)
+
+![RTL-AIR Radar](screenshots/radar.png)
 
 - **Decoding**: 1090 MHz ADS-B, giving callsign, altitude, speed, heading and position.
 - **Map**: aircraft are drawn on an embedded OpenStreetMap view, with a short trail. This needs an internet connection.

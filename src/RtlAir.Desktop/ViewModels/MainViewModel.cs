@@ -69,6 +69,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
     // While the mode is being switched the slider's range changes and it may write back a clamped value; such writes are ignored during that time.
     // モード切り替え中はスライダーの範囲が変わり、切り詰められた値が書き戻されることがある。その間の書き込みは無視する。
     private bool _switchingMode;
+    private bool _groupDetached;
     private int _spectrumPending;
 
     public MainViewModel()
@@ -198,6 +199,13 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
             ModeMemory memory = _memory[value];
 
             _switchingMode = true;
+            // Take the selection out of the group box before its list is replaced. If the box still has a
+            // selection at that moment, it clears it itself and then ignores the new one, and is left blank.
+            // グループのリストを差し替える前に、ボックスの選択を外しておく。選択が残ったまま差し替えると、
+            // ボックスが自分で選択を消したうえで新しい選択を無視し、空白のままになる。
+            _groupDetached = true;
+            Notify(nameof(SelectedGroup));
+            _groupDetached = false;
             _profile = ModeProfiles.Get(value);
             _frequencyMhz = memory.FrequencyMhz;
             _gainDb = memory.GainDb;
@@ -646,9 +654,9 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 
     public IReadOnlyList<StationGroup> Groups => _profile.Groups;
 
-    public StationGroup SelectedGroup
+    public StationGroup? SelectedGroup
     {
-        get => _selectedGroup;
+        get => _groupDetached ? null : _selectedGroup;
         set
         {
             if (_switchingMode || value is null || value == _selectedGroup)
