@@ -9,7 +9,7 @@ namespace RtlAir.Radar.Radio;
 /// デバイス、メッセージの復調、航空機の追跡をつなぐ。
 /// 復調はデバイスの読み取りスレッド上でそのまま行う。
 /// </summary>
-public sealed class AdsbReceiver : IDisposable
+public sealed class AdsbReceiver : IRadarReceiver
 {
     private const uint FrequencyHz = 1_090_000_000;
 

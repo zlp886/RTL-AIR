@@ -102,6 +102,74 @@
     }
   };
 
+  // ---- APRS stations / APRS の局 ----
+
+  const stations = new Map();   // name -> { marker, trail, points, data }
+  let selectedStation = null;
+
+  // A moving station is an arrow pointing along its course; anything else is a diamond.
+  // 移動中の局は進路の方向を向いた矢印、それ以外はひし形で描く。
+  function stationIcon(data, selected) {
+    const size = selected ? 30 : 22;
+    const stroke = selected ? '#ffffff' : 'rgba(255,255,255,.9)';
+    const shape = data.course == null
+      ? `<path d="M12 3 L21 12 L12 21 L3 12 Z" fill="#0f9d8a" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>`
+      : `<path d="M12 2 L20 21 L12 16.5 L4 21 Z" fill="#e8590c" stroke="${stroke}" stroke-width="1.4" stroke-linejoin="round"/>`;
+    return L.divIcon({
+      className: 'plane',
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2],
+      html: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="transform: rotate(${data.course || 0}deg)">${shape}</svg>`
+    });
+  }
+
+  // Called by the host program once per second with every station whose position is known.
+  // ホスト側のプログラムから 1 秒に 1 回呼ばれ、位置が分かっている局がすべて渡される。
+  window.updateStations = function (list) {
+    const seen = new Set();
+    for (const data of list) {
+      seen.add(data.name);
+      let entry = stations.get(data.name);
+      const position = [data.lat, data.lon];
+      if (!entry) {
+        const marker = L.marker(position, { icon: stationIcon(data, false) }).addTo(map);
+        marker.bindTooltip(data.name, { permanent: true, direction: 'right', offset: [12, 0], className: 'plane-label' });
+        marker.on('click', () => window.chrome.webview.postMessage({ type: 'selectStation', name: data.name }));
+        const trail = L.polyline([position], { color: '#e8590c', weight: 2, opacity: 0.55 }).addTo(map);
+        entry = { marker, trail, points: [position], data };
+        stations.set(data.name, entry);
+      } else {
+        const last = entry.points[entry.points.length - 1];
+        if (last[0] !== position[0] || last[1] !== position[1]) {
+          entry.points.push(position);
+          if (entry.points.length > TRAIL_POINTS) entry.points.shift();
+          entry.trail.setLatLngs(entry.points);
+          entry.marker.setLatLng(position);
+        }
+        entry.data = data;
+      }
+      entry.marker.setIcon(stationIcon(data, data.name === selectedStation));
+    }
+    for (const [name, entry] of stations) {
+      if (!seen.has(name)) {
+        map.removeLayer(entry.marker);
+        map.removeLayer(entry.trail);
+        stations.delete(name);
+      }
+    }
+  };
+
+  window.selectStation = function (name, moveMap) {
+    const previous = stations.get(selectedStation);
+    selectedStation = name;
+    if (previous) previous.marker.setIcon(stationIcon(previous.data, false));
+    const entry = stations.get(name);
+    if (entry) {
+      entry.marker.setIcon(stationIcon(entry.data, true));
+      if (moveMap) map.panTo(entry.marker.getLatLng());
+    }
+  };
+
   // Select an aircraft: enlarge its icon and, when moveMap is true, move the map to it.
   // 航空機を 1 機選択する：アイコンを拡大し、moveMap が真なら地図をそこへ移動する。
   window.selectAircraft = function (icao, moveMap) {

@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/RtlAir.Adsb/RtlAir.Adsb.csproj" />
+    <Project Path="src/RtlAir.Aprs/RtlAir.Aprs.csproj" />
     <Project Path="src/RtlAir.Desktop/RtlAir.Desktop.csproj" />
     <Project Path="src/RtlAir.Device/RtlAir.Device.csproj" />
     <Project Path="src/RtlAir.Dsp/RtlAir.Dsp.csproj" />
@@ -9,6 +10,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/RtlAir.Adsb.Tests/RtlAir.Adsb.Tests.csproj" />
+    <Project Path="tests/RtlAir.Aprs.Tests/RtlAir.Aprs.Tests.csproj" />
     <Project Path="tests/RtlAir.Dsp.Tests/RtlAir.Dsp.Tests.csproj" />
   </Folder>
 </Solution>

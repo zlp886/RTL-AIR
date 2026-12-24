@@ -31,4 +31,12 @@
   <data name="ErrorOperationFailed" xml:space="preserve"><value>设备错误：{0}</value></data>
   <data name="ErrorMap" xml:space="preserve"><value>无法加载地图：{0}</value></data>
   <data name="LanguageLabel" xml:space="preserve"><value>语言</value></data>
+  <data name="StatsStations" xml:space="preserve"><value>台站</value></data>
+  <data name="StatsPackets" xml:space="preserve"><value>数据包</value></data>
+  <data name="ListLabelAprs" xml:space="preserve"><value>台站列表</value></data>
+  <data name="ListEmptyAprs" xml:space="preserve"><value>还没有收到台站。数据包可能几分钟才有一个，请多接收一会儿。</value></data>
+  <data name="StatusReceivingAprs" xml:space="preserve"><value>正在接收 {0:F2} MHz 的 APRS（{1} bps）</value></data>
+  <data name="StatusDemoAprs" xml:space="preserve"><value>演示模式：模拟的台站，不是真实数据</value></data>
+  <data name="AgeSeconds" xml:space="preserve"><value>{0} 秒前</value></data>
+  <data name="AgeMinutes" xml:space="preserve"><value>{0} 分钟前</value></data>
 </root>

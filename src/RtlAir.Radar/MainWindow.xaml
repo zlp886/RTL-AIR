@@ -59,6 +59,12 @@
                     Style="{DynamicResource AccentButtonStyle}"
                     Content="{Binding ToggleText}" Command="{Binding ToggleCommand}" />
 
+            <!-- Which signal to receive. Locked while receiving. -->
+            <!-- 受信する信号の種類。受信中は変更できない。 -->
+            <ComboBox DockPanel.Dock="Top" Margin="0,0,0,12" HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding Signals}" DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedSignal}" IsEnabled="{Binding CanChangeSignal}" />
+
             <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc DeviceLabel}" />
@@ -103,12 +109,12 @@
 
             <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc StatsAircraft}" />
-                    <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,10" Text="{Binding AircraftCountText}" />
+                    <TextBlock Style="{StaticResource Caption}" Text="{Binding StatsCountLabel}" />
+                    <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,10" Text="{Binding CountText}" />
                     <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc StatsPositioned}" />
                     <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,10" Text="{Binding PositionedCountText}" />
-                    <TextBlock Style="{StaticResource Caption}" Text="{loc:Loc StatsMessages}" />
-                    <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,0" Text="{Binding MessageRateText}" />
+                    <TextBlock Style="{StaticResource Caption}" Text="{Binding StatsRateLabel}" />
+                    <TextBlock Style="{StaticResource Stat}" Margin="0,2,0,0" Text="{Binding RateText}" />
                 </StackPanel>
             </Border>
         </DockPanel>
@@ -121,8 +127,8 @@
             <wv2:WebView2 x:Name="Map" Margin="1" />
         </Border>
 
-        <!-- Right: aircraft list -->
-        <!-- 右：航空機のリスト -->
+        <!-- Right: list of aircraft, or of stations when receiving APRS -->
+        <!-- 右：航空機のリスト。APRS を受信するときは局のリスト -->
         <DockPanel Grid.Column="2" Margin="12,0,0,0">
             <!-- Language. The choice is saved and shared by both apps. -->
             <!-- 言語。選択は保存され、2 つのアプリで共有される。 -->
@@ -140,9 +146,38 @@
         <Border Style="{StaticResource Card}" Padding="12,16,12,8">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="4,0,0,8"
-                           Text="{loc:Loc ListLabel}" />
+                           Text="{Binding ListLabel}" />
                 <Grid>
+                    <ListBox ItemsSource="{Binding Stations}" SelectedItem="{Binding SelectedStation}"
+                             BorderThickness="0" Background="Transparent"
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             Visibility="{Binding IsAprs, Converter={StaticResource BoolToVisibility}}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" Text="{Binding Name}" />
+                                        <TextBlock FontSize="11" Text="{Binding DetailText}" TextTrimming="CharacterEllipsis"
+                                                   ToolTip="{Binding DetailText}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                   Visibility="{Binding HasDetail, Converter={StaticResource BoolToVisibility}}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="8,0,0,0" HorizontalAlignment="Right">
+                                        <TextBlock HorizontalAlignment="Right" Text="{Binding DistanceText}" />
+                                        <TextBlock FontSize="11" HorizontalAlignment="Right" Text="{Binding AgeText}"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                     <ListBox ItemsSource="{Binding Aircraft}" SelectedItem="{Binding SelectedAircraft}"
+                             Visibility="{Binding IsAdsb, Converter={StaticResource BoolToVisibility}}"
                              BorderThickness="0" Background="Transparent"
                              HorizontalContentAlignment="Stretch"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -173,7 +208,7 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                     <TextBlock Margin="4,8" TextWrapping="Wrap" VerticalAlignment="Top"
-                               Text="{loc:Loc ListEmpty}"
+                               Text="{Binding ListEmptyText}"
                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                                Visibility="{Binding IsListEmpty, Converter={StaticResource BoolToVisibility}}" />
                 </Grid>

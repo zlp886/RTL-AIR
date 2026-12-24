@@ -31,4 +31,12 @@
   <data name="ErrorOperationFailed" xml:space="preserve"><value>デバイスエラー：{0}</value></data>
   <data name="ErrorMap" xml:space="preserve"><value>地図を読み込めません：{0}</value></data>
   <data name="LanguageLabel" xml:space="preserve"><value>言語</value></data>
+  <data name="StatsStations" xml:space="preserve"><value>局</value></data>
+  <data name="StatsPackets" xml:space="preserve"><value>パケット</value></data>
+  <data name="ListLabelAprs" xml:space="preserve"><value>局リスト</value></data>
+  <data name="ListEmptyAprs" xml:space="preserve"><value>まだ局を受信していません。パケットは数分おきのこともあるので、しばらく受信を続けてください。</value></data>
+  <data name="StatusReceivingAprs" xml:space="preserve"><value>{0:F2} MHz の APRS を受信中（{1} bps）</value></data>
+  <data name="StatusDemoAprs" xml:space="preserve"><value>デモモード：模擬の局です。実データではありません</value></data>
+  <data name="AgeSeconds" xml:space="preserve"><value>{0} 秒前</value></data>
+  <data name="AgeMinutes" xml:space="preserve"><value>{0} 分前</value></data>
 </root>

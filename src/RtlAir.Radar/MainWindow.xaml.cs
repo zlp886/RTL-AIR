@@ -28,6 +28,10 @@ public partial class MainWindow : Window
         _viewModel.MapUpdateRequested += UpdateMap;
         _viewModel.SelectionChanged += (icao, moveMap) =>
             RunScript($"selectAircraft({JsonSerializer.Serialize(icao)}, {(moveMap ? "true" : "false")})");
+        _viewModel.StationMapUpdateRequested += UpdateStationMap;
+        _viewModel.StationSelectionChanged += (name, moveMap) =>
+            RunScript($"selectStation({JsonSerializer.Serialize(name)}, {(moveMap ? "true" : "false")})");
+        _viewModel.SelectSignal(App.Signal);
         Closed += (_, _) => _viewModel.Dispose();
 
         if (App.ScreenshotPath is not null)
@@ -121,6 +125,20 @@ public partial class MainWindow : Window
         RunScript($"updateAircraft({JsonSerializer.Serialize(payload)})");
     }
 
+    private void UpdateStationMap(IReadOnlyList<StationRow> stations)
+    {
+        var payload = stations.Select(s => new
+        {
+            name = s.Name,
+            lat = s.Latitude,
+            lon = s.Longitude,
+            // Only a moving station gets an arrow; a course left over from before it stopped would mislead.
+            // 矢印にするのは移動中の局だけ。止まる前の進路が残っていると誤解を招く。
+            course = s.IsMoving ? s.CourseDegrees : null,
+        });
+        RunScript($"updateStations({JsonSerializer.Serialize(payload)})");
+    }
+
     private void RunScript(string script)
     {
         if (_mapReady)
@@ -133,11 +151,19 @@ public partial class MainWindow : Window
     {
         using JsonDocument document = JsonDocument.Parse(e.WebMessageAsJson);
         JsonElement root = document.RootElement;
-        if (root.ValueKind == JsonValueKind.Object
-            && root.TryGetProperty("type", out JsonElement type) && type.GetString() == "select"
+        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("type", out JsonElement type))
+        {
+            return;
+        }
+        if (type.GetString() == "select"
             && root.TryGetProperty("icao", out JsonElement icao) && icao.GetString() is { } value)
         {
             _viewModel.SelectFromMap(value);
+        }
+        else if (type.GetString() == "selectStation"
+            && root.TryGetProperty("name", out JsonElement name) && name.GetString() is { } station)
+        {
+            _viewModel.SelectStationFromMap(station);
         }
     }
 

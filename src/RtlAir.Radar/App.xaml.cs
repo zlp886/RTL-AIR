@@ -20,6 +20,12 @@ public partial class App : Application
     public static bool Demo { get; private set; }
 
     /// <summary>
+    /// Development: startup argument --signal adsb|aprs1200|aprs9600 chooses what to receive.
+    /// 開発用：起動引数 --signal adsb|aprs1200|aprs9600 で受信する信号を選ぶ。
+    /// </summary>
+    public static string? Signal { get; private set; }
+
+    /// <summary>
     /// Development: startup argument --screenshot path. The window opens off-screen, and after a while
     /// saves its own interface as a PNG and exits. The map is drawn by the embedded browser, so it is saved
     /// as a separate picture with the same name plus a -map suffix. Only this window's content is rendered.
@@ -48,6 +54,7 @@ public partial class App : Application
     {
         AutoPlay = e.Args.Contains("--play");
         Demo = e.Args.Contains("--demo");
+        Signal = ValueOf(e.Args, "--signal");
         // Development: --lang en|ja shows that language for this run without saving the choice.
         // 開発用：--lang en|ja は、選択を保存せずに今回だけその言語で表示する。
         ScreenshotLanguage = Localization.L10n.Find(ValueOf(e.Args, "--screenshot-lang"));

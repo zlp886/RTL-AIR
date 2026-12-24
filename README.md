@@ -19,13 +19,15 @@ This is a personal learning project. The presets and a few defaults are for Japa
 - **Spectrum and waterfall**: click anywhere on it to tune.
 - **Presets**: one click to tune to an FM station or an airport frequency.
 
-### RTL-AIR Radar (ADS-B)
+### RTL-AIR Radar (ADS-B and APRS)
 
 ![RTL-AIR Radar](screenshots/radar.png)
 
-- **Decoding**: 1090 MHz ADS-B, giving callsign, altitude, speed, heading and position.
-- **Map**: aircraft are drawn on an embedded OpenStreetMap view, with a short trail. This needs an internet connection.
-- **List**: selecting an aircraft in the list moves the map to it, and clicking one on the map selects it in the list.
+- **ADS-B**: decodes 1090 MHz ADS-B, giving callsign, altitude, speed, heading and position.
+- **APRS**: decodes amateur radio position packets at 1200 bps (144.64 MHz) or 9600 bps (144.66 MHz), giving callsign, position, speed, course and comment. Receive only.
+- **Signal list**: the list at the top left chooses between ADS-B, APRS 1200 bps and APRS 9600 bps. It can be changed while reception is stopped.
+- **Map**: aircraft and stations are drawn on an embedded OpenStreetMap view, with a short trail. This needs an internet connection.
+- **List**: selecting an aircraft or station in the list moves the map to it, and clicking one on the map selects it in the list.
 
 Both apps share one RTL-SDR, so only one of them can receive at a time.
 
@@ -50,7 +52,7 @@ How that small antenna did in each band, indoors in Tokyo:
 |---|---|
 | FM broadcast (around 80 MHz) | Far too short for this band, but strong local stations still came in about 25 dB above the noise floor. |
 | Airband (118–137 MHz) | Tower and ATIS of a nearby airport were clearly readable with the antenna by a window. |
-| U/V (144 / 430 MHz) | This is the band it is designed for. Not yet tested with a real signal. |
+| U/V and APRS (144 / 430 MHz) | This is the band it is designed for. Not yet tested with a real signal. |
 | ADS-B (1090 MHz) | Close to its 1200 MHz design band. Behind thick glass only a few aircraft were received, and at times none. |
 
 Placement matters more than the antenna itself. Airband and ADS-B signals are line-of-sight, so put the antenna by a window or outdoors with a view of the sky. For better FM broadcast reception, a longer antenna such as the telescopic dipole sold with the RTL-SDR Blog V4 kit is a better match.
@@ -83,7 +85,7 @@ From the repository root:
 # Receiver
 dotnet run --project src/RtlAir.Desktop -c Release
 
-# ADS-B radar
+# ADS-B and APRS radar
 dotnet run --project src/RtlAir.Radar -c Release
 ```
 
@@ -135,11 +137,13 @@ You can also tune to any frequency by typing it, without a preset.
 | What | Default | Where to change it |
 |---|---|---|
 | ADS-B reference point | Tokyo Station | `ReferenceLocation` in `src/RtlAir.Radar/ViewModels/MainViewModel.cs` |
+| APRS frequencies | 144.64 MHz (1200 bps), 144.66 MHz (9600 bps) | `AprsChannel` in `src/RtlAir.Radar/Radio/AprsReceiver.cs` |
 | Map start position | Tokyo Bay | `setView(...)` in `src/RtlAir.Radar/Assets/map/index.html` |
 | FM de-emphasis | 50 µs | `deemphasisSeconds` in `src/RtlAir.Dsp/FmDemodulator.cs` |
 | Frequency ranges, steps and start frequencies | See the file | `src/RtlAir.Desktop/Radio/RadioMode.cs` |
 
-- **ADS-B reference point**: this one must be changed. Aircraft positions are decoded relative to it, and it has to be within about 300 km of the aircraft you receive. Any point near you is enough, such as your city centre; it does not have to be your exact location. The distance column in the aircraft list is measured from this point.
+- **ADS-B reference point**: this one must be changed. Aircraft positions are decoded relative to it, and it has to be within about 300 km of the aircraft you receive. Any point near you is enough, such as your city centre; it does not have to be your exact location. The distance column in the aircraft list is measured from this point, and so is the distance in the APRS station list.
+- **APRS frequencies**: the defaults are the ones used in Japan. Most of Europe uses 144.80 MHz and North America 144.39 MHz, both at 1200 bps.
 - **FM de-emphasis**: 50 µs is right for Japan and Europe. The United States and South Korea use 75 µs. With the wrong value the sound is slightly too bright or too dull.
 - **FM range**: 76–108 MHz already covers the 87.5–108 MHz band used in most countries.
 - **Airband step**: the buttons step by 25 kHz. Typed frequencies snap to 5 kHz, which is close enough to receive 8.33 kHz channels.
@@ -151,16 +155,18 @@ You can also tune to any frequency by typing it, without a preset.
 | `src/RtlAir.Device` | Wrapper around `rtlsdr.dll` |
 | `src/RtlAir.Dsp` | Filters, FM / AM / narrowband FM demodulators, spectrum analyzer |
 | `src/RtlAir.Adsb` | Mode S demodulator, ADS-B decoder, aircraft tracker |
+| `src/RtlAir.Aprs` | 1200 and 9600 bps packet demodulators, AX.25 frames, APRS decoder, station tracker |
 | `src/RtlAir.Desktop` | The receiver app (`RtlAir.exe`) |
-| `src/RtlAir.Radar` | The ADS-B app (`RtlAirRadar.exe`) |
-| `src/RtlAir.Recorder` | Command-line tool for recording IQ samples and printing ADS-B aircraft |
-| `tests/` | Unit tests for the DSP and ADS-B libraries |
+| `src/RtlAir.Radar` | The ADS-B and APRS app (`RtlAirRadar.exe`) |
+| `src/RtlAir.Recorder` | Command-line tool for recording IQ samples and printing ADS-B aircraft or APRS packets |
+| `tests/` | Unit tests for the DSP, ADS-B and APRS libraries |
 
 ## Status
 
 - FM broadcast and airband reception work with real signals.
 - The U/V mode has not been tested with a real signal yet.
 - The ADS-B decoder has received real aircraft. The map view has only been tested with simulated aircraft so far.
+- APRS has only been tested with synthesized signals and simulated stations, not with a real signal yet.
 - Not implemented yet: FM stereo, saving the frequency and other settings between runs, 433 MHz sensor decoding.
 
 ## Third-party components

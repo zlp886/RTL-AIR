@@ -9,11 +9,16 @@ using RtlAir.Device;
 
 const uint SampleRateHz = 960_000;
 
-if (args.Length > 0 && args[0] == "adsb")
+if (args.Length > 0 && args[0] is "adsb" or "aprs" or "aprs-file")
 {
     try
     {
-        return RtlAir.Recorder.AdsbCommand.Run(args);
+        return args[0] switch
+        {
+            "adsb" => RtlAir.Recorder.AdsbCommand.Run(args),
+            "aprs" => RtlAir.Recorder.AprsCommand.Run(args),
+            _ => RtlAir.Recorder.AprsCommand.RunFile(args),
+        };
     }
     catch (Exception ex) when (ex is RtlSdrException or DllNotFoundException)
     {

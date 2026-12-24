@@ -36,4 +36,16 @@
   <data name="ErrorDeviceLost" xml:space="preserve"><value>The RTL-SDR stopped responding. Was it unplugged?</value></data>
   <data name="ErrorOperationFailed" xml:space="preserve"><value>Device error: {0}</value></data>
   <data name="ErrorMap" xml:space="preserve"><value>Cannot load the map: {0}</value></data>
+  <data name="SignalAdsb" xml:space="preserve"><value>ADS-B</value></data>
+  <data name="SignalAprs1200" xml:space="preserve"><value>APRS 1200 bps</value></data>
+  <data name="SignalAprs9600" xml:space="preserve"><value>APRS 9600 bps</value></data>
+  <data name="StatsStations" xml:space="preserve"><value>Stations</value></data>
+  <data name="StatsPackets" xml:space="preserve"><value>Packets</value></data>
+  <data name="ListLabelAprs" xml:space="preserve"><value>Stations</value></data>
+  <data name="ListEmptyAprs" xml:space="preserve"><value>No stations yet. Packets can be minutes apart, so leave it running for a while.</value></data>
+  <data name="StatusReceivingAprs" xml:space="preserve"><value>Receiving APRS on {0:F2} MHz ({1} bps)</value></data>
+  <data name="StatusDemoAprs" xml:space="preserve"><value>Demo mode: simulated stations, not real data</value></data>
+  <data name="SpeedKmhValue" xml:space="preserve"><value>{0:F0} km/h</value></data>
+  <data name="AgeSeconds" xml:space="preserve"><value>{0} s ago</value></data>
+  <data name="AgeMinutes" xml:space="preserve"><value>{0} min ago</value></data>
 </root>
